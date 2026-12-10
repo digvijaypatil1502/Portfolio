@@ -68,9 +68,41 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify
 @media(max-width:900px){.hero{grid-template-columns:1fr .75fr;gap:10px}.visual{min-height:420px}.availability{display:none}.time-row{grid-template-columns:130px 1fr}.time-desc{grid-column:2}.project{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){header{padding:12px 18px}.brand{font-size:13px}nav{position:fixed;bottom:12px;top:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);z-index:90;background:#14151ded;box-shadow:0 10px 35px #0009}nav a{padding:10px 12px;font-size:10px}.navright{margin-left:auto}.resume{padding:9px 12px;font-size:10px}.wrap{padding-inline:20px}.hero{padding-top:110px;grid-template-columns:1fr;gap:5px;min-height:auto;padding-bottom:70px}.hero h1{font-size:clamp(68px,17vw,110px)}.hero-copy{font-size:16px;margin-top:23px}.visual{height:470px;min-height:0;margin-top:15px}.portrait-frame{width:65%;height:90%}.tag-a{left:0}.tag-b{right:0}.scroll-cue{display:none}.hero-meta{margin-top:32px}.section-head{display:block;margin-bottom:35px}.section-note{margin-top:18px}.about-grid{grid-template-columns:1fr;gap:30px}.arch-diagram{grid-template-columns:1fr 1fr;margin-top:35px}.node:not(:last-child):after{display:none}.project{grid-template-columns:1fr}.project-art{min-height:260px;order:-1}.project-info{min-height:300px}.time-row{grid-template-columns:1fr;gap:12px}.time-desc{grid-column:auto}.cap-grid,.proof-grid{grid-template-columns:1fr}.cap{min-height:210px}.stack-row{grid-template-columns:1fr}.stack-label{padding:18px 20px}.stack-items{padding:16px 20px}.contact-box{padding:30px 22px}footer{padding-bottom:90px}.ticker-track{animation-duration:24s}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* opening sequence */
+#intro-loader{position:fixed;inset:0;z-index:9999;background:#ead9b9;color:#241711;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,58px);overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
+#intro-loader:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 99px,#fff5 100px,#fff5 101px);opacity:.72}
+#intro-loader:after{content:"";position:absolute;width:min(65vw,780px);aspect-ratio:1;border:1px solid #765b4930;border-radius:50%;left:50%;top:49%;transform:translate(-50%,-50%) scaleY(.42) rotate(-18deg);pointer-events:none}
+#intro-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-top,.intro-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.intro-brand,.intro-edition{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#735f4e}
+.intro-center{position:absolute;z-index:2;left:20px;right:20px;top:47%;transform:translateY(-50%);text-align:center}
+.intro-kicker{font:10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#846b58;margin-bottom:22px}
+.intro-role{font:italic 500 clamp(42px,8.5vw,118px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em;color:#241711;min-height:1.05em;transition:opacity .24s ease,transform .24s ease}
+.intro-role.changing{opacity:0;transform:translateY(12px)}
+.intro-rule{width:min(32vw,420px);height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,#765b49,transparent)}
+.intro-orbit{position:absolute;width:12px;height:12px;border:1px solid #a47c69;transform:rotate(45deg);left:calc(50% - min(29vw,350px));top:calc(47% + 72px);z-index:1}
+.intro-orbit:after{content:"";position:absolute;width:5px;height:5px;background:#a47c69;left:3px;top:3px}
+.intro-bottom{align-items:flex-end}
+.intro-percent{font:clamp(42px,7vw,78px)/.9 var(--mono);letter-spacing:-.09em;color:#2b1b16;font-variant-numeric:tabular-nums}
+.intro-percent small{font:14px var(--mono);vertical-align:top;letter-spacing:0;margin-left:5px;color:#805c4b}
+.intro-status{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#765f50;text-align:right}
+.intro-track{height:3px;background:#8c75632e;position:absolute;left:clamp(22px,4vw,58px);right:clamp(22px,4vw,58px);bottom:clamp(26px,4vw,58px);z-index:3}
+.intro-track span{display:block;height:100%;width:0;background:#4b2e25;transition:width .08s linear}
+@media(max-width:600px){#intro-loader{padding:24px 20px}.intro-brand,.intro-edition{font-size:9px}.intro-role{font-size:clamp(39px,11vw,66px)}.intro-kicker{font-size:9px}.intro-bottom{margin-bottom:28px}.intro-percent{font-size:54px}.intro-status{font-size:8px}.intro-orbit{left:13%;top:calc(47% + 58px)}.intro-track{left:20px;right:20px;bottom:24px}}
+@media(prefers-reduced-motion:reduce){#intro-loader{transition:none}.intro-role{transition:none}}
+
 </style>
 </head>
 <body>
+<div id="intro-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <div class="intro-top"><span class="intro-brand">DIGVIJAY PATIL</span><span class="intro-edition">PORTFOLIO · 2026</span></div>
+  <div class="intro-center"><div class="intro-kicker">ENGINEERING · CLOUD · INTELLIGENCE</div><div class="intro-role" id="intro-role">Java Backend Engineer</div><div class="intro-rule"></div></div>
+  <span class="intro-orbit" aria-hidden="true"></span>
+  <div class="intro-bottom"><div class="intro-percent"><span id="intro-number">000</span><small>%</small></div><div class="intro-status" id="intro-status">01 &nbsp; INITIALIZING SYSTEMS</div></div>
+  <div class="intro-track"><span id="intro-fill"></span></div>
+</div>
+
 <div class="progress" id="progress"></div><div class="noise"></div><div class="cursor-glow" id="glow"></div>
 <header id="header"><a class="brand" href="#home"><span class="brandmark">DP</span><span>DIGVIJAY PATIL<span style="color:var(--cyan)">.</span></span></a>
 <nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
@@ -112,6 +144,41 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify
 </main>
 <footer class="wrap"><span>© 2026 DIGVIJAY PATIL</span><span>ENGINEERED WITH INTENT. BUILT FOR WHAT'S NEXT.</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
+
+/* portfolio intro sequence */
+(()=>{
+ const loader=document.getElementById('intro-loader');
+ if(!loader)return;
+ const number=document.getElementById('intro-number');
+ const fill=document.getElementById('intro-fill');
+ const role=document.getElementById('intro-role');
+ const status=document.getElementById('intro-status');
+ const roles=[
+  ['Java Backend Engineer','01  /  INITIALIZING SYSTEMS'],
+  ['Cloud & Platform Engineer','02  /  CONNECTING CLOUD'],
+  ['Systems Engineer','03  /  MAPPING ARCHITECTURE'],
+  ['AI Engineer · In Progress','04  /  LOADING WHAT’S NEXT']
+ ];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=reduced?250:3200;
+ let start=0,lastRole=-1,raf;
+ function finish(){number.textContent='100';fill.style.width='100%';status.textContent='READY  /  WELCOME';setTimeout(()=>{loader.classList.add('is-done');document.body.style.overflow='';setTimeout(()=>loader.remove(),850)},reduced?80:380)}
+ document.body.style.overflow='hidden';
+ function frame(now){
+  if(!start)start=now;
+  const t=Math.min(1,(now-start)/duration);
+  const eased=1-Math.pow(1-t,2.2);
+  const value=Math.min(100,Math.floor(eased*100));
+  number.textContent=String(value).padStart(3,'0');
+  fill.style.width=value+'%';
+  const idx=Math.min(roles.length-1,Math.floor(t*roles.length));
+  if(idx!==lastRole){role.classList.add('changing');setTimeout(()=>{role.textContent=roles[idx][0];status.textContent=roles[idx][1];role.classList.remove('changing')},140);lastRole=idx}
+  if(t<1)raf=requestAnimationFrame(frame);else finish();
+ }
+ raf=requestAnimationFrame(frame);
+ setTimeout(()=>{if(document.getElementById('intro-loader')){cancelAnimationFrame(raf);finish()}},duration+1200);
+})();
+
 const progress=document.getElementById('progress'),header=document.getElementById('header'),glow=document.getElementById('glow');
 function update(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';header.classList.toggle('scrolled',scrollY>30)}addEventListener('scroll',update,{passive:true});update();
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
